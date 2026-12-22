@@ -1,4 +1,4 @@
-FROM node:18
+FROM node:22-bookworm
 
 # ARG'ler burada tanımlanmalı
 ARG API_BASE_URL
@@ -15,7 +15,7 @@ WORKDIR /app
 COPY package*.json ./
 
 # Bağımlılıkları kur
-RUN npm install
+RUN npm ci
 
 # Diğer tüm dosyaları kopyala
 COPY . .
