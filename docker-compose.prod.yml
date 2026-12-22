@@ -1,5 +1,6 @@
 services:
   backend:
+    restart: unless-stopped
     image: ghcr.io/muratselcuk/nodejs-nextjs-blog-backend:prod
     ports:
       - "3001:3001"
@@ -11,6 +12,7 @@ services:
       - ./data:/app/data
 
   frontend:
+    restart: unless-stopped
     image: ghcr.io/muratselcuk/nodejs-nextjs-blog-frontend:prod
     ports:
       - "3000:3000"
